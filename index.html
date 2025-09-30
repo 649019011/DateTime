@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>辉光管时钟</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="nixie-clock">
+            <!-- 小时 -->
+            <div class="time-section">
+                <div class="nixie-tube" id="hour-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube" id="hour-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="separator">:</div>
+            </div>
+
+            <!-- 分钟 -->
+            <div class="time-section">
+                <div class="nixie-tube" id="minute-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube" id="minute-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="separator">:</div>
+            </div>
+
+            <!-- 秒钟 -->
+            <div class="time-section">
+                <div class="nixie-tube" id="second-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube" id="second-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 日期显示 - 改为单数字辉光管 -->
+        <div class="date-display">
+            <!-- 年份 2024 -->
+            <div class="date-section">
+                <div class="nixie-tube date-tube" id="year-thousands">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube date-tube" id="year-hundreds">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube date-tube" id="year-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube date-tube" id="year-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="date-gap"></div>
+
+            <!-- 月份 -->
+            <div class="date-section">
+                <div class="nixie-tube date-tube" id="month-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube date-tube" id="month-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="date-gap"></div>
+
+            <!-- 日期 -->
+            <div class="date-section">
+                <div class="nixie-tube date-tube" id="day-tens">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+                <div class="nixie-tube date-tube" id="day-ones">
+                    <div class="tube-structure">
+                        <div class="mesh-grid"></div>
+                        <div class="cathode-wires"></div>
+                    </div>
+                    <div class="nixie-digits">
+                        <div class="nixie-digit" data-digit="0">0</div>
+                        <div class="nixie-digit" data-digit="1">1</div>
+                        <div class="nixie-digit" data-digit="2">2</div>
+                        <div class="nixie-digit" data-digit="3">3</div>
+                        <div class="nixie-digit" data-digit="4">4</div>
+                        <div class="nixie-digit" data-digit="5">5</div>
+                        <div class="nixie-digit" data-digit="6">6</div>
+                        <div class="nixie-digit" data-digit="7">7</div>
+                        <div class="nixie-digit" data-digit="8">8</div>
+                        <div class="nixie-digit" data-digit="9">9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 星期显示 -->
+        <div class="weekday-display">
+            <span id="weekday">星期一</span>
+        </div>
+    </div>
+
+    <!-- 控制面板 -->
+    <div class="control-panel">
+        <h3>🔧 控制面板</h3>
+        <p><strong>N键:</strong> 切换历史事件</p>
+        <p><strong>G键:</strong> 辉光管演示</p>
+        <p><strong>双击:</strong> 全屏模式</p>
+        <p><strong>点击历史区域:</strong> 手动切换</p>
+    </div>
+
+    <!-- 历史今天事件显示 -->
+    <div class="history-today">
+        <div class="history-title">历史上的今天</div>
+        <div class="history-content">
+            <div class="history-loading">正在加载历史事件...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

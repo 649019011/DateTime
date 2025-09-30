@@ -1,0 +1,561 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Major Mono Display', 'JetBrains Mono', 'Source Code Pro', 'Courier New', monospace;
+    background: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    color: white;
+}
+
+.nixie-clock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: radial-gradient(ellipse at center, rgba(20, 20, 20, 0.8) 0%, rgba(0, 0, 0, 0.9) 70%);
+    border-radius: 15px;
+    box-shadow:
+        0 0 30px rgba(255, 140, 0, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.time-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nixie-tube, .date-tube {
+    width: 90px;
+    height: 140px;
+    position: relative;
+    background:
+        radial-gradient(ellipse at center, rgba(40, 40, 40, 0.9) 0%, rgba(20, 20, 20, 0.95) 70%);
+    border-radius: 50px;
+    border: 3px solid #333;
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.8),
+        inset 0 0 10px rgba(255, 140, 0, 0.1),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 5px;
+}
+
+.date-tube {
+    width: 70px;
+    height: 110px;
+}
+
+/* 管内结构 - 蜂窝板 */
+.tube-structure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mesh-grid {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    right: 10%;
+    bottom: 10%;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 8px,
+            rgba(100, 100, 100, 0.1) 8px,
+            rgba(100, 100, 100, 0.1) 9px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 8px,
+            rgba(100, 100, 100, 0.1) 8px,
+            rgba(100, 100, 100, 0.1) 9px
+        );
+    border-radius: 40px;
+    opacity: 0.3;
+}
+
+/* 管内铁丝/电极 */
+.cathode-wires {
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    right: 15%;
+    bottom: 15%;
+    border-radius: 30px;
+}
+
+.cathode-wires::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 1px;
+    height: 80%;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(150, 150, 150, 0.4) 20%,
+        rgba(200, 200, 200, 0.6) 50%,
+        rgba(150, 150, 150, 0.4) 80%,
+        transparent 100%
+    );
+    transform: translateX(-50%);
+}
+
+.cathode-wires::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(150, 150, 150, 0.3) 20%,
+        rgba(200, 200, 200, 0.5) 50%,
+        rgba(150, 150, 150, 0.3) 80%,
+        transparent 100%
+    );
+    transform: translateY(-50%);
+}
+
+/* 管外高光反射 */
+.nixie-tube::before, .date-tube::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    width: 30%;
+    height: 60%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* 管底部发光 */
+.nixie-tube::after, .date-tube::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background:
+        radial-gradient(ellipse at center, rgba(255, 140, 0, 0.2) 0%, transparent 70%);
+    border-radius: 0 0 50px 50px;
+    z-index: 1;
+}
+
+.nixie-digits {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.nixie-digit {
+    position: absolute;
+    font-size: 72px;
+    font-weight: 600;
+    font-family: 'Major Mono Display', 'JetBrains Mono', monospace;
+    color: #ff8c00;
+    text-shadow:
+        0 0 8px #ff8c00,
+        0 0 16px #ff8c00,
+        0 0 24px #ff8c00,
+        0 0 32px #ff4500,
+        0 0 40px #ff2200;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    z-index: 3;
+    letter-spacing: -1px;
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-feature-settings: 'tnum' 1;
+    text-rendering: optimizeLegibility;
+}
+
+.date-tube .nixie-digit {
+    font-size: 56px;
+}
+
+.nixie-digit.active {
+    opacity: 1;
+    transform: scale(1);
+    animation: nixieGlow 3s ease-in-out infinite alternate;
+}
+
+.nixie-digit.inactive {
+    opacity: 0.06;
+    color: #332200;
+    text-shadow:
+        0 0 3px #332200,
+        0 0 6px #332200;
+    transform: scale(0.92);
+}
+
+@keyframes nixieGlow {
+    0% {
+        text-shadow:
+            0 0 8px #ff8c00,
+            0 0 16px #ff8c00,
+            0 0 24px #ff8c00,
+            0 0 32px #ff4500,
+            0 0 40px #ff2200;
+        filter: brightness(1);
+    }
+    100% {
+        text-shadow:
+            0 0 12px #ff8c00,
+            0 0 20px #ff8c00,
+            0 0 28px #ff8c00,
+            0 0 36px #ff4500,
+            0 0 44px #ff2200,
+            0 0 52px #ff1100;
+        filter: brightness(1.1);
+    }
+}
+
+.separator {
+    font-size: 80px;
+    font-weight: 600;
+    font-family: 'Major Mono Display', 'JetBrains Mono', monospace;
+    color: #ff8c00;
+    text-shadow:
+        0 0 8px #ff8c00,
+        0 0 16px #ff8c00,
+        0 0 24px #ff4500;
+    margin: 0 10px;
+    animation: separatorPulse 1s ease-in-out infinite alternate;
+    font-feature-settings: 'tnum' 1;
+    -webkit-font-feature-settings: 'tnum' 1;
+}
+
+@keyframes separatorPulse {
+    0% {
+        opacity: 0.7;
+        text-shadow:
+            0 0 10px #ff8c00,
+            0 0 20px #ff8c00,
+            0 0 30px #ff4500;
+    }
+    100% {
+        opacity: 1;
+        text-shadow:
+            0 0 15px #ff8c00,
+            0 0 25px #ff8c00,
+            0 0 35px #ff4500,
+            0 0 45px #ff2200;
+    }
+}
+
+.date-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(10, 10, 10, 0.8);
+    border-radius: 10px;
+    border: 1px solid #333;
+    flex-wrap: wrap;
+}
+
+.date-section {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.date-gap {
+    width: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff8c00, transparent);
+    margin: 0 10px;
+    box-shadow: 0 0 10px #ff8c00;
+}
+
+.weekday-display {
+    font-size: 36px;
+    font-weight: 500;
+    font-family: 'JetBrains Mono', 'Source Code Pro', monospace;
+    color: #ff8c00;
+    text-shadow:
+        0 0 8px #ff8c00,
+        0 0 16px #ff8c00,
+        0 0 24px #ff4500;
+    background: rgba(20, 20, 20, 0.8);
+    padding: 15px 30px;
+    border-radius: 25px;
+    border: 2px solid #333;
+    box-shadow:
+        0 0 20px rgba(255, 140, 0, 0.3),
+        inset 0 0 10px rgba(0, 0, 0, 0.5);
+    display: inline-block;
+}
+
+/* 控制面板样式 */
+.control-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+    color: #ff8c00;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', 'Source Code Pro', monospace;
+    box-shadow: 0 0 15px rgba(255, 140, 0, 0.2);
+}
+
+.control-panel h3 {
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.control-panel p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .nixie-tube, .date-tube {
+        width: 70px;
+        height: 110px;
+    }
+
+    .date-tube {
+        width: 55px;
+        height: 85px;
+    }
+
+    .nixie-digit {
+        font-size: 56px;
+    }
+
+    .date-tube .nixie-digit {
+        font-size: 42px;
+    }
+
+    .separator {
+        font-size: 60px;
+        margin: 0 8px;
+    }
+
+    .weekday-display {
+        font-size: 28px;
+        padding: 10px 20px;
+    }
+
+    .control-panel {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .date-display {
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .date-gap {
+        width: 15px;
+        margin: 0 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nixie-clock {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .nixie-tube, .date-tube {
+        width: 60px;
+        height: 90px;
+    }
+
+    .date-tube {
+        width: 48px;
+        height: 75px;
+    }
+
+    .nixie-digit {
+        font-size: 42px;
+    }
+
+    .date-tube .nixie-digit {
+        font-size: 32px;
+    }
+
+    .separator {
+        font-size: 45px;
+        margin: 0 5px;
+    }
+
+    .weekday-display {
+        font-size: 24px;
+        padding: 8px 16px;
+    }
+
+    .control-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 20px;
+        width: 90%;
+    }
+
+    .date-display {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .date-gap {
+        width: 12px;
+        margin: 0 3px;
+    }
+}
+
+/* 背景辉光效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 140, 0, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 140, 0, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 69, 0, 0.01) 0%, transparent 70%);
+    animation: backgroundGlow 10s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes backgroundGlow {
+    0% { opacity: 0.3; }
+    100% { opacity: 0.6; }
+}
+
+/* 历史今天事件样式 */
+.history-today {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(15px);
+    border-top: 2px solid #333;
+    box-shadow: 0 0 20px rgba(255, 140, 0, 0.2);
+    padding: 15px 20px;
+    color: white;
+    font-size: 16px;
+    font-family: 'JetBrains Mono', 'Source Code Pro', monospace;
+    text-align: center;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.history-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ff8c00;
+    font-size: 18px;
+    text-shadow: 0 0 10px #ff8c00;
+}
+
+.history-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+}
+
+.history-event {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+    line-height: 1.4;
+    max-width: 90%;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.history-loading {
+    color: #888;
+    font-style: italic;
+}
+
+/* 响应式历史事件区域 */
+@media (max-width: 768px) {
+    .history-today {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .history-title {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .history-content {
+        min-height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .history-today {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .history-title {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .history-content {
+        min-height: 30px;
+    }
+}
